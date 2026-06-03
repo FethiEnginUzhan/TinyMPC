@@ -31,7 +31,7 @@ int main()
     TinySolver *solver;
     tinyMatrix Adyn = Map<Matrix<tinytype, NSTATES, NSTATES, RowMajor>>(Adyn_data);
     tinyMatrix Bdyn = Map<Matrix<tinytype, NSTATES, NINPUTS, RowMajor>>(Bdyn_data);
-    tinyVector fdyn = tiny_VectorNx::Zero();
+    tinyMatrix fdyn = Matrix<tinytype, NSTATES, NHORIZON>::Zero();
     tinyVector Q = Map<Matrix<tinytype, NSTATES, 1>>(Q_data);
     tinyVector R = Map<Matrix<tinytype, NINPUTS, 1>>(R_data);
     tinyMatrix x_min = tiny_MatrixNxNh::Constant(-5);
@@ -63,7 +63,7 @@ int main()
         work->Xref = Xref_total.block<NSTATES, NHORIZON>(0, k);
         
         /* fdyn = 0 — MPC disturbance'tan habersiz */
-        work->fdyn = tiny_VectorNx::Zero();
+        work->fdyn = Matrix<tinytype, NSTATES, NHORIZON>::Zero();
         
         work->y = tiny_MatrixNuNhm1::Zero();
         work->g = tiny_MatrixNxNh::Zero();

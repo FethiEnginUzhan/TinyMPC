@@ -24,7 +24,7 @@ int main()
     // Load quadrotor dynamics
     tinyMatrix Adyn = Map<Matrix<tinytype, NSTATES, NSTATES, RowMajor>>(Adyn_data);
     tinyMatrix Bdyn = Map<Matrix<tinytype, NSTATES, NINPUTS, RowMajor>>(Bdyn_data);
-    tinyVector fdyn = tinyVector::Zero(NSTATES);
+    tinyMatrix fdyn = Matrix<tinytype, NSTATES, NHORIZON>::Zero();
     tinyVector Q = Map<Matrix<tinytype, NSTATES, 1>>(Q_data);
     tinyVector R = Map<Matrix<tinytype, NINPUTS, 1>>(R_data);
 

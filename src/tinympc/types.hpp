@@ -187,7 +187,7 @@ typedef struct {
     tinyVector R;       // nu x 1
     tinyMatrix Adyn;    // nx x nx (state transition matrix)
     tinyMatrix Bdyn;    // nx x nu (control matrix)
-    tinyVector fdyn;    // nx x 1 (affine vector)
+    tinyMatrix fdyn;    // nx x N (affine vector, per-stage — horizon-aware)
 
     // Reference trajectory to track for one horizon
     tinyMatrix Xref;    // nx x N

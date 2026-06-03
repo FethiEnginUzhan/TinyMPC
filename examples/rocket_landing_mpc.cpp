@@ -51,7 +51,7 @@ int main()
     // Dynamics and cost
     tinyMatrix Adyn = Map<Matrix<tinytype, NSTATES, NSTATES, RowMajor>>(Adyn_data);
     tinyMatrix Bdyn = Map<Matrix<tinytype, NSTATES, NINPUTS, RowMajor>>(Bdyn_data);
-    tinyVector fdyn = Map<Matrix<tinytype, NSTATES, 1>>(fdyn_data);
+    tinyMatrix fdyn = Map<Matrix<tinytype, NSTATES, 1>>(fdyn_data).replicate<1, NHORIZON>();
     tinyVector Q = Map<Matrix<tinytype, NSTATES, 1>>(Q_data);
     tinyVector R = Map<Matrix<tinytype, NINPUTS, 1>>(R_data);
 

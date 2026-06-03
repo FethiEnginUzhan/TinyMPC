@@ -47,7 +47,7 @@ int main(int argc, char** argv)
     TinySolver *solver;
     tinyMatrix Adyn = Map<Matrix<tinytype, NSTATES, NSTATES, RowMajor>>(Adyn_data);
     tinyMatrix Bdyn = Map<Matrix<tinytype, NSTATES, NINPUTS, RowMajor>>(Bdyn_data);
-    tinyVector fdyn = tiny_VectorNx::Zero();
+    tinyMatrix fdyn = Matrix<tinytype, NSTATES, NHORIZON>::Zero();
     tinyVector Q = Map<Matrix<tinytype, NSTATES, 1>>(Q_data);
     tinyVector R = Map<Matrix<tinytype, NINPUTS, 1>>(R_data);
     tinyMatrix x_min = tiny_MatrixNxNh::Constant(-5);
@@ -78,7 +78,7 @@ int main(int argc, char** argv)
         work->Xref = Xref_total.block<NSTATES, NHORIZON>(0, k);
         
         // Feedforward sadece komut verilirse açık
-        work->fdyn = use_feedforward ? strong_disturbance(x0) : tiny_VectorNx::Zero();
+        work->fdyn = (use_feedforward ? strong_disturbance(x0) : tiny_VectorNx::Zero()).replicate<1, NHORIZON>();
         
         work->y = tiny_MatrixNuNhm1::Zero();
         work->g = tiny_MatrixNxNh::Zero();

@@ -44,3 +44,7 @@ target_link_libraries(quadrotor_tracking_unmodeled PUBLIC tinympcstatic)
 # Strong nonlinear disturbance — NN'in gerçek değer rejimi
 add_executable(quadrotor_tracking_strong quadrotor_tracking_strong.cpp)
 target_link_libraries(quadrotor_tracking_strong PUBLIC tinympcstatic)
+
+# Horizon-aware feedforward — TinyMPC fdyn extension test
+add_executable(quadrotor_tracking_horizon_aware quadrotor_tracking_horizon_aware.cpp)
+target_link_libraries(quadrotor_tracking_horizon_aware PUBLIC tinympcstatic)

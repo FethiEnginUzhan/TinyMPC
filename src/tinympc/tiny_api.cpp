@@ -56,7 +56,7 @@ int tiny_setup(TinySolver** solverp,
     status |= check_dimension("Input matrix (B)", "rows",  Bdyn.rows(), nx);
     status |= check_dimension("Input matrix (B)", "columns",  Bdyn.cols(), nu);
     status |= check_dimension("Affine vector (f)", "rows", fdyn.rows(), nx);
-    status |= check_dimension("Affine vector (f)", "columns", fdyn.cols(), 1);
+    status |= check_dimension("Affine vector (f) — per-stage", "columns", fdyn.cols(), N);
     status |= check_dimension("State stage cost (Q)", "rows",  Q.rows(), nx);
     status |= check_dimension("State stage cost (Q)", "columns",  Q.cols(), nx);
     status |= check_dimension("State input cost (R)", "rows",  R.rows(), nu);
@@ -353,8 +353,8 @@ int tiny_precompute_and_set_cache(TinyCache *cache,
     tinyMatrix AmBKt = (Adyn - Bdyn * Kinf).transpose();
 
     // Precomputation for affine term
-    tinyVector APf = AmBKt*Pinf*fdyn;
-    tinyVector BPf = Bdyn.transpose()*Pinf*fdyn;
+    tinyVector APf = AmBKt*Pinf*fdyn.col(0); // approx: ilk stage offset cache için
+    tinyVector BPf = Bdyn.transpose()*Pinf*fdyn.col(0); // approx
 
     if (verbose) {
         std::cout << "Kinf = " << Kinf.format(TinyApiFmt) << std::endl;
