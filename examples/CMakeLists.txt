@@ -32,3 +32,15 @@ target_link_libraries(codegen_cartpole LINK_PUBLIC tinympcstatic)
 if(MINGW)
     target_link_libraries(codegen_cartpole LINK_PUBLIC "stdc++fs")
 endif(MINGW)
+
+# NN residual test (synthetic disturbance via fdyn)
+add_executable(quadrotor_tracking_disturbance quadrotor_tracking_disturbance.cpp)
+target_link_libraries(quadrotor_tracking_disturbance PUBLIC tinympcstatic)
+
+# Unmodeled disturbance test (no NN, no feedforward) — baseline
+add_executable(quadrotor_tracking_unmodeled quadrotor_tracking_unmodeled.cpp)
+target_link_libraries(quadrotor_tracking_unmodeled PUBLIC tinympcstatic)
+
+# Strong nonlinear disturbance — NN'in gerçek değer rejimi
+add_executable(quadrotor_tracking_strong quadrotor_tracking_strong.cpp)
+target_link_libraries(quadrotor_tracking_strong PUBLIC tinympcstatic)
