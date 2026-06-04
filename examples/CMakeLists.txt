@@ -48,3 +48,14 @@ target_link_libraries(quadrotor_tracking_strong PUBLIC tinympcstatic)
 # Horizon-aware feedforward — TinyMPC fdyn extension test
 add_executable(quadrotor_tracking_horizon_aware quadrotor_tracking_horizon_aware.cpp)
 target_link_libraries(quadrotor_tracking_horizon_aware PUBLIC tinympcstatic)
+
+# Real NN integration — ana tez testi
+add_executable(quadrotor_tracking_nn quadrotor_tracking_nn.cpp)
+target_link_libraries(quadrotor_tracking_nn PUBLIC tinympcstatic)
+
+# DOĞRU kurgu: gerçek plant disturbance ≠ NN feedforward
+add_executable(quadrotor_tracking_nn_v2 quadrotor_tracking_nn_v2.cpp)
+target_link_libraries(quadrotor_tracking_nn_v2 PUBLIC tinympcstatic)
+
+add_executable(nn_diagnostic nn_diagnostic.cpp)
+target_link_libraries(nn_diagnostic PUBLIC tinympcstatic)
