@@ -30,17 +30,16 @@ typedef Matrix<tinytype, NSTATES, 1> tiny_VectorNx;
 // drag → her velocity bileşenine -k*v
 // Bu, NN'in öğrenmesi gereken şey
 tiny_VectorNx true_plant_residual(const tiny_VectorNx& x) {
+    // Birebir collect_data_tinympc.py ile aynı disturbance modeli
     tiny_VectorNx d = tiny_VectorNx::Zero();
-    const float m_nom = 0.027f;
     const float g = 9.81f;
-    const float drag = 0.01f;
-    
-    // %10 ekstra kütle: z'de ek aşağı acceleration
-    // dt=0.05 ile entegre edilmiş velocity bias
     const float dt = 0.05f;
-    d(8) = -0.1f * g * dt;  // ≈ -0.049 m/s per step in dz
+    const float drag = 0.3f;  // NN eğitildi bu değer ile
     
-    // Drag (her velocity bileşenine)
+    // %10 ekstra kütle: m_ratio=0.0909 → z velocity bias
+    d(8) = -g * 0.0909f * dt;  // ≈ -0.0446
+    
+    // Linear drag on world velocity
     d(6) = -drag * x(6) * dt;
     d(7) = -drag * x(7) * dt;
     d(8) += -drag * x(8) * dt;
@@ -54,13 +53,11 @@ tiny_VectorNx nn_feedforward(const tiny_VectorNx& x) {
     float vel[3] = { (float)x(6), (float)x(7), (float)x(8) };
     float out[3];
     nn_inference(vel, out);
-    // NN output is force (Newton); convert to velocity bias: F*dt/m_nom
-    const float m_nom = 0.027f;
-    const float dt = 0.05f;
-    const float scale = dt / m_nom;
-    d(6) = (tinytype)(out[0] * scale);
-    d(7) = (tinytype)(out[1] * scale);
-    d(8) = (tinytype)(out[2] * scale);
+    // NN trained on TinyMPC consistent plant → output IS velocity residual
+    // No scaling needed; direct fdyn assignment
+    d(6) = (tinytype)out[0];
+    d(7) = (tinytype)out[1];
+    d(8) = (tinytype)out[2];
     return d;
 }
 

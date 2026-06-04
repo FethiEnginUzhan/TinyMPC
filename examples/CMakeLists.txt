@@ -59,3 +59,6 @@ target_link_libraries(quadrotor_tracking_nn_v2 PUBLIC tinympcstatic)
 
 add_executable(nn_diagnostic nn_diagnostic.cpp)
 target_link_libraries(nn_diagnostic PUBLIC tinympcstatic)
+
+add_executable(nn_verify nn_verify.cpp)
+target_link_libraries(nn_verify PUBLIC tinympcstatic)

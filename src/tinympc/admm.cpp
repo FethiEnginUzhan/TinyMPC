@@ -289,6 +289,14 @@ void update_linear_cost(TinySolver *solver)
     }
 
     // Update terminal cost
+    // Runtime cache update: APf, BPf depend on current fdyn (per-stage)
+    // Use averaged fdyn over horizon for cache (approximation; works because horizon-constant offset gives correct cache)
+    {
+        tinyVector fdyn_avg = solver->work->fdyn.rowwise().mean();
+        solver->cache->APf = solver->cache->AmBKt * solver->cache->Pinf * fdyn_avg;
+        solver->cache->BPf = solver->work->Bdyn.transpose() * solver->cache->Pinf * fdyn_avg;
+    }
+
     solver->work->p.col(solver->work->N - 1) = -(solver->work->Xref.col(solver->work->N - 1).transpose().lazyProduct(solver->cache->Pinf));
     (solver->work->p.col(solver->work->N - 1)).noalias() -= solver->cache->rho * (solver->work->vnew.col(solver->work->N - 1) - solver->work->g.col(solver->work->N - 1));
 
